@@ -34,7 +34,7 @@
 Фреймворк: Flask (REST API)
 ORM: Flask-SQLAlchemy
  Безопасность: Werkzeug (хэширование паролей)
-База данных: MySQL 8.0
+База данных: MySQL 5.7 - update version(например 8.0)
 
  Фронтенд (Клиентская часть)
  Библиотека: React 18
@@ -44,44 +44,45 @@ ORM: Flask-SQLAlchemy
 Стилизация: Адаптивный интерфейс (корректное отображение на десктопе и ноутбуках)
 
 
- 📁 Структура проекта
+  Структура проекта
 
 text
 📁 Restaurant-Project/
 │
-├── 📄 README.md                  # Документация и инструкция по запуску
-├── 📄 database.sql               # SQL-скрипт создания БД и тестовых данных
+├── 📄 README.md                   Документация и инструкция по запуску
+├── 📄 database.sql                SQL-скрипт создания БД и тестовых данных
 │
-├── 📁 RestaurantBackend/         # Бэкенд (Python / Flask)
-│   ├── 📄 config.py              # Конфигурация подключения к MySQL
-│   ├── 📄 run.py                 # Точка входа (запуск сервера)
-│   ├── 📄 reset_admin.py         # Утилита сброса пароля администратора
+├── 📁 RestaurantBackend/          Бэкенд (Python / Flask)
+│   ├── 📄 config.py               Конфигурация подключения к MySQL
+│   ├── 📄 run.py                  Точка входа (запуск сервера)
+│   ├── 📄 reset_admin.py          Утилита сброса пароля администратора
 │   └── 📁 app/
-│       ├── 📄 __init__.py        # Инициализация приложения и БД
-│       ├── 📄 models.py          # Модели данных (SQLAlchemy)
-│       └── 📁 routes/            # REST API эндпоинты
-│           ├── 📄 auth.py        # Авторизация и регистрация
-│           ├── 📄 menu.py        # Каталог блюд
-│           ├── 📄 orders.py      # Заказы и бронирования
-│           └── 📄 admin.py       # Административные функции и отчёты
+│       ├── 📄 __init__.py         Инициализация приложения и БД
+│       ├── 📄 models.py           Модели данных (SQLAlchemy)
+│       └── 📁 routes/             REST API эндпоинты
+│           ├── 📄 auth.py         Авторизация и регистрация
+│           ├── 📄 menu.py         Каталог блюд
+│           ├── 📄 orders.py       Заказы и бронирования
+│           └── 📄 admin.py        Административные функции и отчёты
 │
-└── 📁 restaurant-frontend/       # Фронтенд (React / Vite)
-    ├── 📄 package.json           # Зависимости проекта
-    ├── 📄 vite.config.js         # Настройки сборщика Vite
+└── 📁 restaurant-frontend/        Фронтенд (React / Vite)
+    ├── 📄 package.json            Зависимости проекта
+    ├── 📄 vite.config.js          Настройки сборщика Vite
     └── 📁 src/
-        ├── 📄 App.jsx            # Корневой компонент и маршрутизация
-        ├── 📁 components/        # Переиспользуемые компоненты (Layout, роуты и др.)
+        ├── 📄 App.jsx             Корневой компонент и маршрутизация
+        ├── 📁 components/         Переиспользуемые компоненты (Layout, роуты и др.)
         ├── 📁 context/
-        │   └── 📄 CartContext.jsx # Глобальное состояние корзины
-        └── 📁 pages/             # Страницы приложения
+        │   └── 📄 CartContext.jsx  Глобальное состояние корзины
+        └── 📁 pages/              Страницы приложения
 
 
  Инструкция по запуску
 
- 1. Подготовка базы данных (MySQL)
-1. Убедитесь, что сервер MySQL 8.0 запущен.
-2. Создайте базу данных и импортируйте структуру с тестовыми данными из файла database.sql:
-   mysql -u root -p < database.sql
+   База данных
+
+1. Установите MySQL 5.7 или выше (проект протестирован на версиях 5.7 и 8.0) и dbForge Studio.
+2. Создайте базу данных restaurant_db (кодировка utf8mb4, коллация utf8mb4_unicode_ci).
+3. Откройте файл database.sql из корня проекта и выполните его. Это создаст таблицы, триггеры, представления и загрузит тестовые данные.
    
    (Либо выполните содержимое database.sql через MySQL Workbench / DBeaver).
 3. При необходимости укажите свои параметры подключения к БД (логин, пароль, хост) в файле RestaurantBackend/config.py.
@@ -93,14 +94,14 @@ text
 
 2. Создайте и активируйте виртуальное окружение:
 
-   # Windows
+    Windows
    python -m venv venv
    venv\Scripts\activate
 
-   # Linux / macOS
+    Linux / macOS
    python3 -m venv venv
    source venv/bin/activate
-   ```
+  
 3. Установите зависимости:
  
    pip install flask flask-sqlalchemy flask-cors pymysql werkzeug
@@ -128,8 +129,14 @@ text
 
 Для проверки ролевой модели (после импорта database.sql) можно использовать следующие аккаунты:
 
- Администратор: admin / admin123
- Менеджер: manager@astoria.ru / manager123
- Клиент: client / client123
+  Администратор (полный доступ): 
+   Логин: admin
+   Пароль: admin123
+ Менеджер (управление заказами и меню):
+   Логин: manager
+   Пароль: manager123
+ Клиент (заказ еды и бронирование):
+   Логин (Email): client@mail.ru (или olga@mail.ru - тестовый клиент)
+   Пароль: client123
 
 (При необходимости пароль администратора можно сбросить скриптом python reset_admin.py в папке RestaurantBackend)
